@@ -14,5 +14,15 @@ export const theme = createTheme({
   headings: {
     fontFamily: "Montserrat, sans-serif",
     fontWeight: "700",
+    sizes: {
+      h2: {
+        fontWeight: "600",
+      },
+      h4: {
+        fontWeight: "600",
+        lineHeight: "25px",
+        fontSize: "18px"
+      },
+    },
   },
 });

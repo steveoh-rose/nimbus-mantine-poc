@@ -7,7 +7,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <Box bg="white">
       <NavBar />
-      <Container py={8}>{children}</Container>
+      <Container py={8} fluid>{children}</Container>
       <AdminPanel />
     </Box>
   );
