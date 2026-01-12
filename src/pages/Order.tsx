@@ -15,8 +15,7 @@ import {
   Alert,
   Button,
 } from "@mantine/core";
-
-interface Props {}
+import { theme } from "@/theme";
 
 const breadCrumbsItems = [
   { title: "Marketplace", href: "#" },
@@ -30,9 +29,7 @@ const breadCrumbsItems = [
   </Anchor>
 ));
 
-function Order(props: Props) {
-  const {} = props;
-
+function Order() {
   return (
     <Flex direction={"column"} gap={"lg"} pt={"md"}>
       <Breadcrumbs separator={<ChevronRight />} separatorMargin={"sm"}>
@@ -136,13 +133,14 @@ function Order(props: Props) {
                     value={"3"}
                     mb={"md"}
                   />
-                  <Alert variant="filled" color="#00498F">
+                  {/* using custom variant created in src/theme/foundations/variantColorResolver.ts */}
+                  <Alert variant="info">
                     By clicking 'Order', I agree to be billed{" "}
                     {"<recurring charge>"} per month by invoice from
                     {"<billing entity>"} starting on service commencement.
                   </Alert>
-
-                  <Alert variant="filled" color="#00498F">
+                  {/* using exported custom color */}
+                  <Alert variant="filled" color="sky.8">
                     By clicking ‘Order’, I agree to be billed a minimum $XX.xx
                     by monthly invoice from {"<billing entity>"} for a period of
                     12 months starting on service commencement.
@@ -150,12 +148,13 @@ function Order(props: Props) {
                 </Stack>
               </Checkbox.Group>
             </Box>
-            <Button fullWidth color="#0098FF" mt="lg" mb="lg">
+            <Button fullWidth mt="lg" mb="lg">
               Order
             </Button>
+            {/* importing color from theme */}
             <Button
               fullWidth
-              color="#003E52"
+              color={theme.colors?.gray?.[8]}
               variant="outline"
               leftSection={<Cancel />}
             >
